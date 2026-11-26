@@ -31,6 +31,10 @@ ENV/
 .coverage
 htmlcov/
 
+# Local agents-cli runtime logs
+.google-agents-cli/
+
+
 # Operating system files
 .DS_Store
 Thumbs.db

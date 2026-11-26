@@ -1,19 +1,23 @@
 """Example demonstrating programmatic usage of the Kubernetes Investigation Agent."""
 
-from pathlib import Path
-from k8s_agent import KubernetesInvestigationAgent
+from k8s_agent import KubernetesInvestigationAgent, PodLogFetchError
 
 
 def run_example():
     # Initialize the agent
     agent = KubernetesInvestigationAgent()
 
-    # Path to sample log file
-    sample_path = Path(__file__).parent / "sample_logs" / "02_db_connection_refused.log"
-    print(f"Investigating log file: {sample_path.name} ...\n")
+    pod_name = "checkout-service-7bb8c57657-69vsd"
+    namespace = "default"
+    print(f"Fetching logs and investigating pod: {namespace}/{pod_name} ...\n")
 
-    # Perform investigation
-    report = agent.investigate_file(sample_path)
+    try:
+        # Perform investigation using the read_pod_logs tool
+        report = agent.investigate(pod_name, namespace=namespace, previous=True)
+    except PodLogFetchError as exc:
+        print(f"Could not fetch live cluster logs ({exc}).")
+        print("Ensure kubectl is configured with an active cluster and valid pod name.")
+        return
 
     # 1. Inspect Structured Report Data
     print(f"Incident ID        : {report.incident_id}")

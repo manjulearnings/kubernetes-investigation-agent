@@ -1,0 +1,7 @@
+name: k8s-investigation-agent
+agent_directory: k8s_agent
+language: python
+create_params:
+  root_agent_name: root_agent
+  deployment_target: none
+  session_type: in_memory
